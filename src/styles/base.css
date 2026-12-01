@@ -1,68 +1,48 @@
 /* ─── SZO styles ───
-   Centered game layout with a light touch of the umjo design system:
+   Centered game layout on the SourDonut design system:
    Helvetica Neue, neutral greys, pill controls, small labels over large
    values. Each mode keeps its own accent colour. */
 
 :root {
-  /* Fluid type scale: phone (390px) → desktop (1440px) */
-  --t1: clamp(10px, 9.6px + 0.095vw, 11.5px);
-  --t2: clamp(11px, 10.6px + 0.095vw, 12.5px);
-  --t3: clamp(12px, 11.6px + 0.095vw, 13.5px);
-  --t4: clamp(13px, 12.6px + 0.095vw, 14.5px);
-  --t5: clamp(17px, 15.5px + 0.38vw, 22px);
-  --t6: clamp(20px, 18px + 0.5vw, 26px);
-  --t7: clamp(28px, 22px + 1.1vw, 40px);
+  /* Values live in SourDonut (sourdonut/tokens.css). Here the game keeps
+     its own names and points them at the system tokens. Names the system
+     already has (--bg, --fg, --line, --fill, --fill-faint, --track, --veil,
+     --accent, --on-fg) come straight from it. */
+  --t1: var(--text-1);
+  --t2: var(--text-2);
+  --t3: var(--text-3);
+  --t4: var(--text-4);
+  --t5: var(--text-5);
+  --t6: var(--text-6);
+  --t7: var(--text-8);
 
-  --bg: #0a0a0a;
-  --fg: #ebebeb;
-  --dim: #8a8a8a;
-  --faint: #555;
-  --line: #2a2a2a;
-  --panel: #111;
-  --hover: #1a1a1a;
-  --bad: #e8505b;
-  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dim: var(--fg-dim);
+  --faint: var(--fg-faint);
+  --panel: var(--surface);
+  --hover: var(--surface-hover);
+  --bad: var(--danger);
+  --out: var(--ease-out);
   --edge: 24px;
-  --accent: var(--fg);
-  --fg-hi: #fff;
-  --on-fg: #000;
-  --fill: rgba(255, 255, 255, 0.035);
-  --fill-faint: rgba(255, 255, 255, 0.015);
+  --fg-hi: var(--fg-strong);
+  --menu: var(--surface-raised);
+  --muted: var(--fg-muted);
+  --shadow: var(--shadow-color);
+  --stroke: var(--line-faint);
+  /* Not in SourDonut (yet): key caps are darker than its --surface-key, and
+     the board's own colours. */
   --cap: #1c1c1c;
-  --menu: #141414;
-  --muted: #3a3a3a;
-  --track: #262626;
   --knob-on: #fff;
-  --shadow: rgba(0, 0, 0, 0.6);
   --grid: #fff;
-  --stroke: rgba(255, 255, 255, 0.07);
-  --veil: rgba(0, 0, 0, 0.88);
   --glow: rgba(0, 0, 0, 0.9);
   color-scheme: dark;
 }
 
 /* Light theme. The board canvases follow it too (TONES in render.js). */
 :root[data-theme="light"] {
-  --bg: #f3f3f1;
-  --fg: #161616;
-  --dim: #6b6b6b;
-  --faint: #9a9a9a;
-  --line: #d9d9d6;
-  --panel: #ffffff;
-  --hover: #e6e6e3;
-  --fg-hi: #000;
-  --on-fg: #fff;
-  --fill: rgba(0, 0, 0, 0.045);
-  --fill-faint: rgba(0, 0, 0, 0.02);
+  /* SourDonut switches its own tokens on the same attribute. */
   --cap: #e2e2df;
-  --menu: #ffffff;
-  --muted: #c2c2bf;
-  --track: #d4d4d1;
   --knob-on: #fff;
-  --shadow: rgba(0, 0, 0, 0.12);
   --grid: #000;
-  --stroke: rgba(0, 0, 0, 0.08);
-  --veil: rgba(251, 251, 250, 0.9);
   --glow: rgba(255, 255, 255, 0.9);
   color-scheme: light;
 }
@@ -74,7 +54,7 @@ html, body, #root {
   height: 100%;
   background: var(--bg);
   color: var(--fg);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font);
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
 }
