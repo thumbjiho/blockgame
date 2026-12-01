@@ -8,12 +8,17 @@ const code = (process.argv[2] || "").replace("x", "×");
 const turn = Number(process.argv[3] || 0);
 const layout = logoLayouts().find((a) => a.code === code);
 if (!layout) throw new Error(`no arrangement named "${code}"`);
+// The mark is drawn as one white shape (the three pieces merged, as on the og image).
+// Pass --color to draw each piece in its own colour, as before.
+const WHITE = "#ebebeb";
+const mono = !process.argv.includes("--color");
 const groups = {};
-for (const c of markCells(layout, 32, 0.08, turn)) (groups[c.color] ||= []).push(c);
+for (const c of markCells(layout, 32, 0.08, turn)) (groups[mono ? WHITE : c.color] ||= []).push(c);
 const n = (v) => +v.toFixed(3);
 // Turned, each square gets a hair of its own colour around it, so no line shows where two meet.
+// In one colour each square gets a hair of overlap too, so the pieces read as one shape.
 const rects = Object.entries(groups)
-  .map(([color, cells]) => `    <g fill="${color}"${turn ? ` stroke="${color}" stroke-width="0.4"` : ""}>${cells.map((c) => `<rect x="${n(c.x)}" y="${n(c.y)}" width="${n(c.side)}" height="${n(c.side)}"/>`).join("")}</g>`)
+  .map(([color, cells]) => `    <g fill="${color}"${turn || mono ? ` stroke="${color}" stroke-width="0.4"` : ""}>${cells.map((c) => `<rect x="${n(c.x)}" y="${n(c.y)}" width="${n(c.side)}" height="${n(c.side)}"/>`).join("")}</g>`)
   .join("\n");
 writeFileSync(
   new URL("../public/favicon.svg", import.meta.url),
